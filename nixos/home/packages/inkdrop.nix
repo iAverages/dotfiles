@@ -55,10 +55,10 @@ stdenv.mkDerivation rec {
     cp -r usr/share/applications usr/share/icons $out/share/
     substituteInPlace $out/share/applications/inkdrop.desktop \
       --replace-fail "Exec=/opt/Inkdrop/inkdrop" "Exec=$out/bin/inkdrop"
-    makeWrapper $out/lib/inkdrop/inkdrop $out/bin/inkdrop \
+    makeShellWrapper $out/lib/inkdrop/inkdrop $out/bin/inkdrop \
       "''${gappsWrapperArgs[@]}" \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libGL systemd]} \
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}"
     runHook postInstall
   '';
 
