@@ -7,6 +7,13 @@
   hardware.nvidia.open = false;
   services.xserver.videoDrivers = ["nvidia"];
 
+  # VA-API on nvidia so chrome can hw-decode HEVC
+  hardware.graphics.extraPackages = [pkgs.nvidia-vaapi-driver];
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    NVD_BACKEND = "direct";
+  };
+
   virtualisation.libvirtd = {
     enable = true;
 
