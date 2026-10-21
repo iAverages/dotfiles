@@ -1,7 +1,7 @@
 
 # If not inside of tmux, start it
 
-if [ -z "$TMUX" ]; then
+if [ -z "$TMUX" ] && [ -z "$HERDR_ENV" ]; then
     tmux attach || tmux new
 fi
 
