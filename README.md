@@ -1,7 +1,3 @@
 # .files
 
-## Installation
-
-```bash
-/bin/bash  -c "$(curl -fsSL https://raw.githubusercontent.com/iAverages/dotfiles/HEAD/setup.sh)"
-```
+normal dotfiles, most of my configs are in home-manager in my [nixconf](https://github.com/iaverages/nixconf) repo

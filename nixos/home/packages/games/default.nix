@@ -1,5 +1,0 @@
-{
-  imports = [
-    ./prism-launcher.nix
-  ];
-}
