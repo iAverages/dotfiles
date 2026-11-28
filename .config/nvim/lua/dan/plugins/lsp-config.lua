@@ -35,6 +35,7 @@ return {
         vim.lsp.enable("jsonls")
         vim.lsp.enable("tailwindcss")
         vim.lsp.enable("rust_analyzer")
+        vim.lsp.enable("slint_lsp")
 
         -- custom configs / setting changes
         vim.lsp.config["luals"] = {
